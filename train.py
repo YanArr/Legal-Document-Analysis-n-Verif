@@ -1,9 +1,9 @@
 import os
 from datasets import load_dataset, DatasetDict
 from transformers import (
-    AutoTokenizer,
-    AutoModelForQuestionAnswering,
-    TrainingArguments,
+    AutoTokenizer,  #Tokenizing Model
+    AutoModelForQuestionAnswering, #Model for QA
+    TrainingArguments, 
     Trainer,
     default_data_collator,
 )
@@ -28,6 +28,8 @@ def load_and_prepare_dataset(data_path, tokenizer):
     print("✅ Dataset loaded successfully")
 
     # --- Preprocessing function (nested so it can use the tokenizer) ---
+
+    #DATASET CLEANING/PREPROCESSING/ PRE-TRAINING PHASE
     def preprocess_function(examples):
         contexts = []
         questions = []
@@ -153,6 +155,8 @@ def load_and_prepare_dataset(data_path, tokenizer):
         return tokenized_datasets
 
 # --- Training ---
+
+#ACTUAL FINE TUNING
 def main():
     if not os.path.exists(LOCAL_DATA_FILE):
         print("[❌] 'data/train.json' not found.")
